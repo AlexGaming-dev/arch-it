@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="title description">
+  <title id="title">Arch-It</title>
+  <desc id="description">Plan, validate, and generate project structures from reusable blueprints.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0F172A"/>
+      <stop offset="1" stop-color="#111D30"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#1E90C4"/>
+      <stop offset="1" stop-color="#92F507"/>
+    </linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M36 0H0V36" fill="none" stroke="#FFFFFF" stroke-opacity=".055"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="320" rx="24" fill="url(#background)"/>
+  <rect width="1200" height="320" rx="24" fill="url(#grid)"/>
+  <path d="M0 274C195 228 339 309 544 269S927 203 1200 252V320H0Z" fill="#1E90C4" fill-opacity=".12"/>
+  <path d="M62 265C248 215 350 297 562 255S947 192 1145 236" fill="none" stroke="url(#accent)" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="78" y="128" fill="#FFFFFF" font-size="68" font-weight="750" letter-spacing="2">ARCH-IT</text>
+    <rect x="82" y="150" width="86" height="6" rx="3" fill="#1E90C4"/>
+    <rect x="174" y="150" width="32" height="6" rx="3" fill="#92F507"/>
+    <text x="82" y="205" fill="#FFFFFF" font-size="30" font-weight="600">Blueprint in. Project out.</text>
+    <text x="82" y="247" fill="#9A9C9A" font-size="19">Plan, validate, and generate consistent project structures.</text>
+    <text x="82" y="292" fill="#FFFFFF" fill-opacity=".62" font-size="13" letter-spacing="3">alexgamingdev  /  PROJECT SCAFFOLDER</text>
+  </g>
+  <g transform="translate(876 60)">
+    <rect width="250" height="176" rx="18" fill="#FFFFFF" fill-opacity=".045" stroke="#FFFFFF" stroke-opacity=".14"/>
+    <path d="M28 47h30l15 17v66H28z" fill="#1E90C4" fill-opacity=".18" stroke="#1E90C4" stroke-opacity=".8" stroke-width="2"/>
+    <path d="M58 47v18h15M40 81h22M40 94h22M40 107h16" fill="none" stroke="#FFFFFF" stroke-opacity=".8" stroke-width="3" stroke-linecap="round"/>
+    <path d="M105 84h96M105 108h75M105 132h54" stroke="url(#accent)" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="219" cy="84" r="6" fill="#92F507"/>
+    <circle cx="198" cy="108" r="6" fill="#1E90C4"/>
+    <circle cx="178" cy="132" r="6" fill="#92F507"/>
+  </g>
+  <circle cx="1148" cy="42" r="5" fill="#92F507"/>
+  <circle cx="1171" cy="75" r="3" fill="#1E90C4"/>
+</svg>

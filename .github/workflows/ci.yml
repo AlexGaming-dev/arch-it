@@ -16,17 +16,23 @@ jobs:
       uses: actions/setup-node@v4
       with:
         node-version: '20'
+    - name: Use .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '8.x'
         
     - name: Install dependencies
-      run: npm install
+      run: npm ci
       
     - name: Validate Blueprint Structure
       run: |
         if [ -f blueprint.json ]; then
-          node -e "const b = require('./blueprint.json'); if(!b.projectName || !b.structure) throw new Error('Missing required fields'); console.log('✅ Blueprint structure is valid');"
+          node -e "const b = require('./blueprint.json'); if(!b.projectName || !b.structure) throw new Error('Missing required fields'); console.log('Blueprint structure is valid');"
         else
-          echo "⚠️ No blueprint.json found to validate, skipping."
+          echo "No blueprint.json found to validate; skipping."
         fi
 
     - name: Run Tests
       run: npm test
+    - name: Pack NuGet tool
+      run: dotnet pack dotnet/ArchIt.Tool/ArchIt.Tool.csproj --configuration Release
