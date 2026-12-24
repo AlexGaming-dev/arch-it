@@ -1,51 +1,133 @@
+![Arch-It hero banner](https://raw.githubusercontent.com/AlexGaming-dev/arch-it/main/assets/readme-banner.svg)
+
 # Arch-It
 
-Professional scaffolding engine by **Alex Gaming Studio**. Turn Blueprints into Projects.
+**Blueprint in. Project out.**
 
-![Arch-It Logo](assets/logo.png)
+Generate consistent project structures from reusable JSON blueprints. Preview or validate a plan first, then create the files with a Node.js CLI or native .NET 8 tool.
 
-[![GitHub license](https://img.shields.io/github/license/AlexGaming-dev/arch-it)](https://github.com/AlexGaming-dev/arch-it/blob/main/LICENSE)
-[![CI State](https://github.com/AlexGaming-dev/arch-it/actions/workflows/ci.yml/badge.svg)](https://github.com/AlexGaming-dev/arch-it/actions)
+![npm 1.2.0](https://img.shields.io/badge/npm-v1.2.0-1E90C4?style=for-the-badge)
+![NuGet 1.2.0](https://img.shields.io/badge/NuGet-v1.2.0-92F507?style=for-the-badge)
+![Node.js 18+](https://img.shields.io/badge/Node.js-18%2B-3F3F46?style=for-the-badge)
+![.NET 8](https://img.shields.io/badge/.NET-8-3F3F46?style=for-the-badge)
+![MIT License](https://img.shields.io/badge/license-MIT-1E90C4?style=for-the-badge)
 
-## Installation
+![Section divider](https://raw.githubusercontent.com/AlexGaming-dev/arch-it/main/assets/divider.svg)
 
-Run this command to install the tool globally:
+![Arch-It CLI demo](https://raw.githubusercontent.com/AlexGaming-dev/arch-it/main/assets/demo.svg)
 
-````bash
-npm install -g @alexgamingdev/arch-it
-````
-
-## Usage
-Create a `blueprint.json` and run:
-````bash
-arch-it
-````
+![Section divider](https://raw.githubusercontent.com/AlexGaming-dev/arch-it/main/assets/divider.svg)
 
 ## Features
-- Blueprint Driven: Define your structure in JSON.
-- Instant Scaffolding: Generates folders and files automatically.
-- Professional Grade: Maintained by Alex Gaming Studio.
 
-## License
-MIT Copyright (c) 2026 alexgaming.dev
-MIT License
+| | |
+| --- | --- |
+| **Blueprint-driven** — Define directories and text files in a reusable JSON file. | **Preview first** — `--dry-run` and `validate` inspect a plan without writing files. |
+| **Safe undo** — Restore overwritten files and remove unchanged generated files. | **Two native CLIs** — Use the same `arch-it` command with Node.js or .NET 8. |
 
-Copyright (c) 2026 alexgaming.dev
+![Section divider](https://raw.githubusercontent.com/AlexGaming-dev/arch-it/main/assets/divider.svg)
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+## Quickstart
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+Install either package:
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+```bash
+# npm · Node.js 18+
+npm install --global @alexgamingdev/arch-it
+
+# NuGet · .NET 8
+dotnet tool install --global AlexGamingDev.ArchIt
+```
+
+Create a blueprint and preview it:
+
+```bash
+arch-it --blueprint ./templates/api.json --output ./generated --dry-run
+arch-it validate ./templates/api.json --output ./generated
+```
+
+Generate the files, then undo the latest run if needed:
+
+```bash
+arch-it --blueprint ./templates/api.json --output ./generated
+arch-it --undo --output ./generated
+```
+
+The npm package prints a compact welcome box only for interactive installs outside CI. NuGet has no post-install scripts; `arch-it --help` can show its terminal banner when stdout is interactive and `NO_COLOR` is unset.
+
+![Section divider](https://raw.githubusercontent.com/AlexGaming-dev/arch-it/main/assets/divider.svg)
+
+## Blueprint format
+
+`structure` maps directory paths to filenames and string contents. `projectName` is optional and appears in JSON output.
+
+```json
+{
+  "projectName": "basic-web-app",
+  "structure": {
+    "src": {
+      "index.js": "console.log('App started');"
+    },
+    "public": {
+      "index.html": "<main>Hello</main>"
+    }
+  }
+}
+```
+
+Use `"."` for files at the output root. Arch-It rejects paths that escape the selected output directory and reserves `.arch-it-undo.json` for recovery data.
+
+![Section divider](https://raw.githubusercontent.com/AlexGaming-dev/arch-it/main/assets/divider.svg)
+
+## Command reference
+
+| Option | Description |
+| --- | --- |
+| `[blueprint.json]` | Optional positional blueprint path; defaults to `./blueprint.json`. |
+| `--blueprint <file>`, `-b <file>` | Select a blueprint explicitly. |
+| `--output <directory>`, `-o <directory>` | Select the output directory; defaults to the current directory. |
+| `--dry-run`, `-d` | Preview planned files without writing files or undo state. |
+| `--validate`, `validate` | Validate blueprint structure and output paths without writing. |
+| `--verbose`, `-v` | List each planned, generated, restored, or removed file. |
+| `--json` | Emit one machine-readable result to stdout. |
+| `--no-color` | Disable terminal colors and spinner animation. |
+| `--undo` | Undo the latest generation run for the selected output directory. |
+| `--help`, `-h` | Show usage. |
+
+For the full blueprint rules, JSON schema, exit codes, and edge cases, see [DOCUMENTATION.md](https://github.com/AlexGaming-dev/arch-it/blob/main/DOCUMENTATION.md).
+
+### Safe undo
+
+Arch-It records the latest run in `.arch-it-undo.json` in the output directory. It restores overwritten files and removes generated files only when they have not changed since generation. If a generated file was edited, undo preserves it and keeps recovery history so the conflict can be resolved safely.
+
+> [!CAUTION]
+> The recovery file contains base64-encoded copies of overwritten files; it is **not encrypted**. Protect it like the original project data and do not remove it before undoing.
+
+![Section divider](https://raw.githubusercontent.com/AlexGaming-dev/arch-it/main/assets/divider.svg)
+
+## Project links
+
+| Resource | Details |
+| --- | --- |
+| npm | `@alexgamingdev/arch-it` |
+| NuGet | `AlexGamingDev.ArchIt` |
+| GitHub Packages npm copy | `@alexgaming-dev/arch-it` |
+| GitHub Packages NuGet copy | `AlexGamingDev.ArchIt` |
+| Source and issues | [AlexGaming-dev/arch-it](https://github.com/AlexGaming-dev/arch-it) |
+| Documentation | [CLI and blueprint reference](https://github.com/AlexGaming-dev/arch-it/blob/main/DOCUMENTATION.md) |
+| Contributing | [Contribution guide](https://github.com/AlexGaming-dev/arch-it/blob/main/CONTRIBUTING.md) |
+| Changelog | [Release notes](https://github.com/AlexGaming-dev/arch-it/blob/main/CHANGELOG.md) |
+| Security | [Private vulnerability reporting](https://github.com/AlexGaming-dev/arch-it/blob/main/SECURITY.md) |
+| Code of Conduct | [Community standards](https://github.com/AlexGaming-dev/arch-it/blob/main/CODE_OF_CONDUCT.md) |
+| Website | [alexgaming.is-a.dev](https://alexgaming.is-a.dev) |
+| License | [MIT](https://github.com/AlexGaming-dev/arch-it/blob/main/LICENSE) |
+
+## About
+
+<img src="https://raw.githubusercontent.com/AlexGaming-dev/arch-it/main/assets/logo.png" alt="Arch-It project logo" width="180">
+
+![alexgamingdev profile logo](https://avatars.githubusercontent.com/u/261926466?s=160&u=d371ffa1b1c96b80b2914ce89ea825308398c5e3&v=4)
+
+Alexander Dennhoven (`alexgamingdev`) is a software developer and content creator building great software and making tech easy to understand.
+
+© 2026 alexgamingdev. **alexgamingdev™** and its black-and-blue monogram logo are trademarks and intellectual property of Alexander Dennhoven.
